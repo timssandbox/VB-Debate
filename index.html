@@ -163,13 +163,6 @@ ${chain([["S","Statement","Was behaupte ich?"],["E","Explanation","Warum ist das
 <p class="quote">Behaupte. Begründe. Belege. Zeige die Folgen. Erkläre die Relevanz.</p>`},
 {id:"t4b",label:"Argument: Beispiel",time:"45 Sek.",html:`<h2>Beispiel: Social-Media-Verbot unter 16</h2>
 ${chain([["S","Statement","Ein gesetzliches Mindestalter für soziale Medien kann Kinder vor sozialem Gruppenzwang schützen."],["E","Explanation","Solange ein großer Teil des Freundeskreises soziale Medien nutzt, entsteht für einzelne Kinder ein erheblicher Druck, ebenfalls teilzunehmen."],["I","Illustration","Ein 13-jähriger Junge, dessen ganze Klasse über Instagram kommuniziert. Seine Eltern verbieten ihm die Nutzung. Er verpasst Verabredungen und gemeinsame Gesprächsthemen."],["E","Effect","Ein allgemeines Verbot könnte diesen Gruppenzwang reduzieren und Eltern dabei unterstützen, ihre Kinder vor einer zu frühen Nutzung zu schützen."],["R","Relevance","Damit könnte eine staatliche Regelung ein Problem lösen, das einzelne Eltern durch ihre Erziehungsentscheidungen nur schwer lösen können."]])}`},
-{id:"t5",label:"Widerlegen",time:"45 Sek.",html:`<h2>Wie widerlege ich ein Argument?</h2>
-<p>Eine Widerlegung kann an unterschiedlichen Stellen ansetzen.</p>
-${kv([["Wahrheit","Stimmt die Behauptung überhaupt?"],["Logik","Folgt die Schlussfolgerung tatsächlich aus der Begründung?"],["Beleg","Ist das Beispiel aussagekräftig oder nur ein Einzelfall?"],["Wirkung","Tritt der behauptete Effekt tatsächlich ein?"],["Gewichtung","Wie schwer wiegt der Effekt im Vergleich zu anderen Konsequenzen?"]])}
-<div class="item"><b>Steelmanning</b><span class="mute">Gib das Argument deines Gegenübers in seiner stärksten Form wieder, bevor du es widerlegst.</span></div>`},
-{id:"t6",label:"Guter Debattierer",time:"35 Sek.",html:`<h2>Was macht einen guten Debattierer aus?</h2>
-${kv([["Sachkenntnis","Sind die Aussagen fundiert und korrekt?"],["Argumentationslogik","Sind die Schlussfolgerungen nachvollziehbar?"],["Gesprächsfähigkeit","Wird auf die Gegenseite eingegangen?"],["Ausdrucksvermögen","Wird klar, präzise und überzeugend gesprochen?"],["Intellektuelle Redlichkeit","Werden Schwächen der eigenen Position und Stärken der Gegenseite anerkannt?"]])}
-<p class="quote">Die eigene Position mit voller Überzeugung vertreten und bereit sein, sie aufzugeben, wenn die Wahrheit es verlangt.</p>`},
 {id:"vote",label:"Themenwahl"},
 {id:"result",label:"Auswertung"},
 {id:"teams",label:"Teams und Vorbereitung"},
@@ -350,7 +343,7 @@ let openT=0,rq=0;
 const soon=()=>{if(!rq)rq=setTimeout(()=>{rq=0;render()},80)};
 function connect(){if(!window.mqtt){slow=true;return render()}
 client=mqtt.connect(BROKER,{clientId:"vb"+Math.random().toString(36).slice(2,12),clean:true,keepalive:30,reconnectPeriod:2000,connectTimeout:8000});
-client.on("connect",()=>{client.subscribe(BASE+"/#",{qos:1},()=>{clearTimeout(openT);openT=setTimeout(()=>{definitive=true;live=true;slow=false;if(saveErr)saveErr="";render()},1200)})});
+client.on("connect",()=>{client.subscribe(BASE+"/#",{qos:1},()=>{clearTimeout(openT);openT=setTimeout(()=>{definitive=true;live=true;slow=false;if(saveErr)saveErr="";if(L.joined&&L.name&&!people.has(L.pid))saveMine();render()},1200)})});
 client.on("message",(t,m)=>{try{const x=JSON.parse(m.toString());if(t===TS)gotS(x);else if(t.indexOf(TP)===0)gotP(x);soon()}catch(e){}});
 client.on("error",()=>{})}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&client&&!client.connected){try{client.reconnect()}catch(e){}}});
