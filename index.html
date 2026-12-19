@@ -78,6 +78,8 @@ td.c1{color:var(--con);font-weight:700}td.c2{color:var(--con)}td.c3{color:var(--
 .dg-n.cur.pro circle{fill:var(--pro)}.dg-n.cur.con circle{fill:var(--con)}.dg-n.cur.free circle{fill:var(--free)}
 .dg .dg-n.cur .dg-i{fill:var(--bg)}.dg .dg-n.cur .dg-l{font-weight:700}.dg-n.done{opacity:.45}
 .dg .dg-i{font-family:var(--disp);font-weight:700;font-size:15px}.dg .dg-l{font-size:11px}
+.dg-n.dimn{opacity:.28}.dg.sm{max-width:270px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{padding:6px 12px;border-radius:99px;border:1px solid var(--edge);background:var(--glass2);font-weight:600;font-size:14.5px;opacity:.55}.flow span.on{background:var(--accent);color:var(--onaccent);opacity:1;border-color:transparent}.flow em{font-style:normal;color:var(--mute)}
 .dg-e{stroke:var(--mute);stroke-width:1.6;fill:none}.dg-e.done{opacity:.35}.dg-a{fill:var(--mute)}
 .chain{display:flex;flex-direction:column}
 .ch{display:grid;grid-template-columns:40px 1fr;gap:12px;padding-bottom:14px;position:relative;align-items:start}
@@ -97,7 +99,7 @@ ol.plain,ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <div id="app">
-  <main class="wrap"><section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p><p class="mute">Verbindung wird aufgebaut …</p></section></main>
+  <main class="wrap"><section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast 19.12.2026 – Tim</p><p class="mute">Verbindung wird aufgebaut …</p></section></main>
 </div>
 <script>
 "use strict";
@@ -123,15 +125,15 @@ close:["Schlussrede",["Die zentralen Streitpunkte zusammenfassen.","Die stärkst
 free:["Freie Rede",["Die bisherigen Argumente bewerten und hinterfragen.","Aus eigener Perspektive ergänzen.","Eine eigene Position beziehen."]]};
 function E(s){return String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
 function chain(rows,b){return '<div class="chain">'+rows.map((r,i)=>`<div class="ch"${b!=null?` data-b="${b+i}"`:""}><i>${r[0]}</i><div><b>${r[1]}</b>${r[2]?`<span class="mute">${r[2]}</span>`:""}</div></div>`).join("")+"</div>"}
-function diagram(sp,cur,bb){const db=n=>bb!=null?` data-b="${bb+n}"`:"";if(!sp.length)return"";const X={pro:86,con:254},R=24,pos=[],rows={pro:0,con:0};const fr=sp.filter(s=>s.team==="free").length;
+function diagram(sp,cur,bb,hl){const db=n=>bb!=null?` data-b="${bb+n}"`:"";if(!sp.length)return"";const X={pro:86,con:254},R=24,pos=[],rows={pro:0,con:0};const fr=sp.filter(s=>s.team==="free").length;
 const nr=Math.max(sp.filter(s=>s.team==="pro").length,sp.filter(s=>s.team==="con").length,1);const fy=58+nr*86+6,r=fr>4?17:R;let fi=0;
 sp.forEach(s=>{if(s.team==="free"){const x=fr===1?170:fr===2?254-fi*168:296-fi*(252/(fr-1));pos.push([x,fy]);fi++}else{pos.push([X[s.team],58+rows[s.team]*86]);rows[s.team]++}});
 const H=fr?fy+62:58+(nr-1)*86+50;let ed="";
-for(let i=0;i<sp.length-1;i++){const a=pos[i],b=pos[i+1],ra=sp[i].team==="free"?r:R,rb=sp[i+1].team==="free"?r:R,cls=i<cur?"dg-e done":"dg-e";
+for(let i=0;i<sp.length-1;i++){const a=pos[i],b=pos[i+1],ra=sp[i].team==="free"?r:R,rb=sp[i+1].team==="free"?r:R,cls=hl||i<cur?"dg-e done":"dg-e";
 if(sp[i].team==="con"&&sp[i+1].team==="free"&&b[0]>200){ed+=`<path${db(i+1)} class="${cls}" d="M${a[0]+ra+2} ${a[1]+6} Q 340 ${(a[1]+b[1])/2} ${b[0]+rb+5} ${b[1]-8}" marker-end="url(#ah)"/>`;continue}
 const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;ed+=`<line${db(i+1)} class="${cls}" x1="${(a[0]+dx/d*(ra+2)).toFixed(1)}" y1="${(a[1]+dy/d*(ra+2)).toFixed(1)}" x2="${(b[0]-dx/d*(rb+5)).toFixed(1)}" y2="${(b[1]-dy/d*(rb+5)).toFixed(1)}" marker-end="url(#ah)"/>`}
-const nodes=sp.map((s,i)=>{const x=pos[i][0],y=pos[i][1],rr=s.team==="free"?r:R,st=i===cur?"cur":i<cur?"done":"",nm=String(s.name||"");return `<g${db(i)} class="dg-n ${s.team} ${st}"><circle cx="${x.toFixed(1)}" cy="${y}" r="${rr}"/><text class="dg-i" x="${x.toFixed(1)}" y="${y+5}">${i+1}</text><text class="dg-l" x="${x.toFixed(1)}" y="${y+rr+15}">${E(nm.length>11?nm.slice(0,10)+"…":nm)}</text></g>`}).join("");
-return `<svg class="dg" viewBox="0 0 344 ${H}" role="img" aria-label="Reihenfolge der Reden"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-a"/></marker></defs><text class="dg-h pro" x="86" y="18">Regierung</text><text class="dg-h con" x="254" y="18">Opposition</text>${ed}${nodes}${fr?`<text class="dg-h free" x="172" y="${H-4}">Freie Redner</text>`:""}</svg>`}
+const nodes=sp.map((s,i)=>{const x=pos[i][0],y=pos[i][1],rr=s.team==="free"?r:R,st=hl?(hl.includes(i)?"cur":"dimn"):i===cur?"cur":i<cur?"done":"",nm=String(s.name||"");return `<g${db(i)} class="dg-n ${s.team} ${st}"><circle cx="${x.toFixed(1)}" cy="${y}" r="${rr}"/><text class="dg-i" x="${x.toFixed(1)}" y="${y+5}">${i+1}</text><text class="dg-l" x="${x.toFixed(1)}" y="${y+rr+15}">${E(nm.length>11?nm.slice(0,10)+"…":nm)}</text></g>`}).join("");
+const f1=t=>db(Math.max(0,sp.findIndex(x=>x.team===t)));return `<svg class="dg${hl?" sm":""}" viewBox="0 0 344 ${H}" role="img" aria-label="Reihenfolge der Reden"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-a"/></marker></defs><text${f1("pro")} class="dg-h pro" x="86" y="18">Regierung</text><text${f1("con")} class="dg-h con" x="254" y="18">Opposition</text>${ed}${nodes}${fr?`<text${f1("free")} class="dg-h free" x="172" y="${H-4}">Freie Redner</text>`:""}</svg>`}
 const stc=(k,b)=>chain(STRUCT[k][1].map((x,i)=>{const p=x.split(": ");return p[1]?[i+1,p[0],p[1]]:[i+1,x]}),b);
 const GEN=[["pro","Eröffnung"],["con","Entgegnung"],["pro","Widerlegung"],["con","Widerlegung"],["free",""],["free",""],["free",""],["con","Schluss"],["pro","Schluss"]].map(x=>({team:x[0],name:x[1]}));
 const ol=a=>'<ol class="plain">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
@@ -158,9 +160,17 @@ ${items([["Begründen","Die eigene Überzeugung logisch und verständlich begrü
 <div class="stack"><div class="item pro tag" data-b="1"><b>Regierung</b><span class="mute">verteidigt die These.</span></div><div class="item con tag" data-b="2"><b>Opposition</b><span class="mute">widerspricht der These.</span></div><div class="item free tag" data-b="3"><b>Freie Redner</b><span class="mute">bewerten, hinterfragen und ergänzen aus eigener Perspektive.</span></div></div>
 ${diagram(GEN,-1,4)}
 <p class="lead mute" data-b="13">Jede Rede geht auf das bereits Gesagte ein.</p>`},
-{id:"t3",label:"Aufbau einer Rede",time:"60 Sek.",html:`<h2>Wie strukturiere ich eine Rede?</h2>
-<div class="grid2"><div class="item stack" data-b="1"><h3>Eröffnungsrede</h3>${stc("open",1)}</div><div class="item stack" data-b="6"><h3>Folgerede</h3>${stc("mid",6)}</div><div class="item stack" data-b="10"><h3>Schlussrede</h3>${stc("close",10)}</div></div>`},
-{id:"t4",label:"Aufbau eines Arguments",time:"45 Sek.",html:`<h2>Wie baue ich ein überzeugendes Argument?</h2>
+{id:"t3a",label:"Die Eröffnungsrede",time:"25 Sek.",html:`<h2>Die Eröffnungsrede</h2>
+${diagram(GEN,-1,null,[0,1])}
+${stc("open",1)}`},
+{id:"t3b",label:"Die Folgerede",time:"20 Sek.",html:`<h2>Die Folgerede</h2>
+${diagram(GEN,-1,null,[2,3])}
+${stc("mid",1)}`},
+{id:"t3c",label:"Die Schlussrede",time:"20 Sek.",html:`<h2>Die Schlussrede</h2>
+${diagram(GEN,-1,null,[7,8])}
+${stc("close",1)}`},
+{id:"t4",label:"Das Argument in der Rede",time:"45 Sek.",html:`<h2>In der Rede: das Argument</h2>
+<div class="flow"><span>Status quo</span><em>›</em><span>Problem</span><em>›</em><span>Position</span><em>›</em><span class="on">Argumentation</span><em>›</em><span>Konsequenz</span></div>
 <p class="kw" data-b="1">Eine Behauptung allein ist noch kein Argument.</p>
 ${chain([["S","Statement","Was behaupte ich?"],["E","Explanation","Warum ist das so?"],["I","Illustration","Woran lässt sich das verdeutlichen oder belegen?"],["E","Effect","Welche Auswirkungen hat das?"],["R","Relevance","Warum ist das für unsere These entscheidend?"]],2)}
 <p class="quote" data-b="7">Behaupte. Begründe. Belege. Zeige die Folgen. Erkläre die Relevanz.</p>`},
@@ -172,7 +182,8 @@ ${chain([["S","Statement","Ein gesetzliches Mindestalter für soziale Medien kan
 {id:"debate",label:"Debatte"},
 {id:"end",label:"Abschluss",html:`<h2>Wer durch eine Debatte einen Irrtum erkennt, hat etwas gewonnen.</h2>
 <p class="lead" data-b="1">Unsere Aufgabe ist es, die eigene Position mit voller Überzeugung zu vertreten und gleichzeitig bereit zu sein, sie aufzugeben, wenn die Wahrheit es verlangt.</p>
-<div class="item" data-b="2"><b>„Eisen schärft Eisen, ebenso schärft ein Mann den andern.“</b><span class="mute">Sprüche 27,17</span></div>`}
+<div class="item" data-b="2"><b>„Eisen schärft Eisen, ebenso schärft ein Mann den andern.“</b><span class="mute">Sprüche 27,17</span></div>
+<div class="stack" data-b="3"><p class="kw">Danke, dass ihr dabei wart.</p><p class="lead">Schön, dass ihr mitgedacht, gestritten und einander zugehört habt. Ich freue mich auf das nächste Vision Breakfast mit euch.</p><p class="lead mute">Euer Tim</p></div>`}
 ];
 STEPS.forEach(st=>{st.beats=st.html?Math.max(0,...[...st.html.matchAll(/data-b="(\d+)"/g)].map(m=>+m[1])):0});
 const IX=Object.fromEntries(STEPS.map((s,i)=>[s.id,i]));
@@ -228,7 +239,7 @@ let rawP=[];
 function rebuild(){const m=new Map(),g=new Map();rawP.forEach(x=>{if((x.ep||0)!==(S.ep||0))return;if((x.at||0)<(g.get(x.id)||0))return;g.set(x.id,x.at||0);if(x.del)m.delete(x.id);else m.set(x.id,{name:String(x.name||"").slice(0,40),votes:Array.isArray(x.votes)?x.votes.slice(0,7).map(v=>+v||0):[],at:x.at})});people=m;resolveMe()}
 function gotP(x){if(!x||typeof x.id!=="string")return;rawP.push(x);if(rawP.length>600)rawP.splice(0,200);rebuild()}
 function sendP(x){x.at=Date.now();x.ep=S.ep||0;gotP(x);return post(TP+x.id,x)}
-function gotS(x){if(!x||typeof x.step!=="number"||(x.ts||0)<=(S.ts||0))return;S=Object.assign(clone(D),x);if(!S.roles||typeof S.roles!=="object")S.roles={};if(!S.timer)S.timer=T0();if((L.ep||0)!==(S.ep||0)){L.votes=[0,0,0,0,0,0,0];L.joined=false;L.myId=null;L.ep=S.ep||0;sentOk=false;sendFail=false;saveLocal()}rebuild()}
+function gotS(x){if(!x||typeof x.step!=="number"||(x.ts||0)<=(S.ts||0))return;S=Object.assign(clone(D),x);S.step=Math.max(0,Math.min(STEPS.length-1,Math.floor(+S.step)||0));S.beat=Math.max(0,Math.min(STEPS[S.step].beats||0,Math.floor(+S.beat)||0));if(!S.roles||typeof S.roles!=="object")S.roles={};if(!S.timer)S.timer=T0();if((L.ep||0)!==(S.ep||0)){L.votes=[0,0,0,0,0,0,0];L.joined=false;L.myId=null;L.ep=S.ep||0;sentOk=false;sendFail=false;saveLocal()}rebuild()}
 function saveMine(){saveLocal();if(!L.joined||!L.name)return;sending=true;sendP({id:L.pid,name:L.name.slice(0,40),votes:L.votes.slice(0,7)}).then(()=>{sending=false;sentOk=true;sendFail=false},()=>{sending=false;sendFail=true}).then(()=>{const vs=document.getElementById("vstat");if(vs)vs.innerHTML=voteStatus();else render()})}
 function adminSavePerson(){const n=document.getElementById("pn"),c=document.getElementById("pc");const name=(n?.value||"").trim(),code=(c?.value||"").replace(/\D/g,"");formErr="";if(!name){formErr="Bitte einen Namen eintragen.";return render(true)}if(code&&!/^[1-5]{7}$/.test(code)){formErr="Der Code hat 7 Ziffern von 1 bis 5.";return render(true)}
 const id=editId||("m"+Date.now().toString(36));const old=people.get(id);const votes=code?code.split("").map(Number):(old?votesOf(old):[0,0,0,0,0,0,0]);editId=null;sendP({id,name:name.slice(0,40),votes}).catch(()=>{formErr="Konnte nicht gesendet werden. Bitte noch einmal versuchen.";render(true)});render(true)}
@@ -249,7 +260,7 @@ if(st.id==="lobby"||(st.id==="vote"&&!(L.joined&&L.name)))h+=pLobby();else if(st
 let nav="";if(selfPaced)nav=`<nav class="bar glass"><button class="btn" data-act="lprev" ${i<=0?"disabled":""}>Zurück</button><span class="mute small" style="flex:1;text-align:center">${esc(st.label)}</span><button class="btn primary" data-act="lnext" ${i>=IX.vote?"disabled":""}>Weiter</button></nav>`;
 if(preview)nav+=`<button class="btn primary fab" data-act="preview">Zur Moderation</button>`;
 return `<main class="wrap">${h}</main>${nav}`}
-function pLobby(){const j=L.joined&&L.name;return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p>${j?`<p>Schön, dass du da bist, <b>${esc(L.name)}</b>. Gleich geht es los.</p><div><button class="btn sm" data-act="rename">Namen ändern</button></div>`:`<div class="stack"><label for="nm">Dein Name</label><input type="text" id="nm" maxlength="40" autocomplete="given-name" value="${esc(L.name)}" placeholder="Vorname"><button class="btn primary" data-act="join">Ich bin dabei</button></div>`}</section>`}
+function pLobby(){const j=L.joined&&L.name;return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast 19.12.2026 – Tim</p>${j?`<p>Schön, dass du da bist, <b>${esc(L.name)}</b>. Gleich geht es los.</p><div><button class="btn sm" data-act="rename">Namen ändern</button></div>`:`<div class="stack"><label for="nm">Dein Name</label><input type="text" id="nm" maxlength="40" autocomplete="given-name" value="${esc(L.name)}" placeholder="Vorname"><button class="btn primary" data-act="join">Ich bin dabei</button></div>`}</section>`}
 function voteStatus(){const n=L.votes.filter(Boolean).length;if(n<7)return `<p><b>${n} von 7</b> beantwortet.</p>`;if(live&&sending&&!sendFail)return `<p class="mute">Wird gespeichert …</p>`;if(live&&sentOk&&!sendFail)return `<p><b>Gespeichert.</b> Du kannst deine Antworten noch ändern, bis die Auswertung startet.</p>`;return `<p>Zeig dem Moderator deinen Code:</p><div class="code">${L.votes.join("")}</div><p class="mute small">Name: ${esc(L.name||"bitte dazusagen")}</p>`}
 function pVote(){return `<section class="glass card"><h2>Wie stehst du zu diesen Thesen?</h2><p class="mute">Bewerte alle sieben. Daraus ergeben sich Thema und Teams.</p></section>
 ${TOPICS.map((t,i)=>`<section class="glass card" data-tc="${i}"><div class="rowf"><span class="pill">${t.id}</span><span class="pill">${esc(t.cat)}</span></div><p class="big" style="font-size:20px">${esc(t.thesis)}</p><p class="small mute"><span class="pro">${esc(t.pro[0])}</span> vs. <span class="con">${esc(t.con[0])}</span></p><div class="vote" role="group" aria-label="Bewertung">${SCALE.map(s=>`<button data-act="v" data-t="${i}" data-v="${s[0]}" class="${L.votes[i]===s[0]?"on":""}" aria-pressed="${L.votes[i]===s[0]}"><i>${s[1]}</i>${s[2].replace("Stimme ","")}</button>`).join("")}</div></section>`).join("")}
@@ -282,7 +293,7 @@ function peoplePanel(withVotes){const e=editId?people.get(editId):null;return `<
 <div class="stack"><label for="pn">${editId?"Teilnehmer bearbeiten":"Teilnehmer von Hand eintragen"}</label><div class="rowf"><input type="text" id="pn" maxlength="40" placeholder="Name" style="flex:2 1 140px" value="${esc(e?.name||"")}"><input type="text" id="pc" inputmode="numeric" maxlength="7" placeholder="Code, z. B. 5241332" style="flex:1 1 150px" value="${e&&votesOf(e).every(Boolean)&&votesOf(e).length===7?votesOf(e).join(""):""}"><button class="btn primary" data-act="psave">${editId?"Speichern":"Hinzufügen"}</button>${editId?'<button class="btn" data-act="pcancel">Abbrechen</button>':""}</div>${formErr?`<p class="con small">${formErr}</p>`:""}<p class="mute small">Der Code ist die Bewertung der Thesen 01 bis 07 als Ziffern: 5 = stimme voll zu, 1 = stimme gar nicht zu. Er erscheint auf dem Handy, falls das Senden einmal nicht klappt.</p></div></section>`}
 function shareBox(){const u=location.origin+location.pathname;let qr="";try{if(window.qrcode){const q=qrcode(0,"M");q.addData(u);q.make();qr=q.createSvgTag({cellSize:5,margin:2,scalable:true})}}catch(e){}
 return `<section class="glass card"><h3>Link für die Teilnehmer</h3>${qr?`<div style="width:190px;background:#fff;border-radius:14px;padding:6px;line-height:0">${qr}</div>`:""}<p style="word-break:break-all"><b>${esc(u)}</b></p><div><button class="btn sm" data-act="copy">Link kopieren</button></div><p class="mute small">Deinen eigenen Moderations-Link mit #mod am Ende gibst du nicht weiter.</p></section>`}
-function aLobby(){return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p><p class="mute">Die Teilnehmer öffnen den Link, tragen ihren Namen ein und folgen dir dann Schritt für Schritt.</p></section>${shareBox()}${peoplePanel(false)}
+function aLobby(){return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast 19.12.2026 – Tim</p><p class="mute">Die Teilnehmer öffnen den Link, tragen ihren Namen ein und folgen dir dann Schritt für Schritt.</p></section>${shareBox()}${peoplePanel(false)}
 <section class="glass card"><h3>Neu beginnen</h3><p class="mute small">Löscht alle Teilnehmer, Bewertungen und Einstellungen.</p><div>${armReset?'<button class="btn danger" data-act="reset2">Wirklich alles löschen</button> <button class="btn" data-act="reset0">Abbrechen</button>':'<button class="btn" data-act="reset1">Alles zurücksetzen</button>'}</div></section>`}
 function aVote(){const done=[...people.values()].filter(p=>votesOf(p).filter(Boolean).length===7).length;return `<section class="glass card"><h2>Themenwahl läuft</h2><p class="lead">${done} von ${people.size} haben alle sieben Thesen bewertet.</p></section>${peoplePanel(true)}`}
 function distBar(s){return `<div class="dist" role="img" aria-label="Verteilung">${[1,2,3,4,5].map(v=>s.c[v]?`<i class="d${v}" style="width:${s.c[v]/s.n*100}%"></i>`:"").join("")}</div><div class="rowf sp small mute"><span>${s.c[1]+s.c[2]} dagegen</span><span>${s.c[3]} neutral</span><span>${s.c[4]+s.c[5]} dafür</span></div>`}
