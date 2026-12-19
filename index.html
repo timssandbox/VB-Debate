@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debattierclub Vision Breakfast</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: ruhige Glasflächen über weichem Farbverlauf. Pro = Petrol, Contra = Koralle, Frei = Violett. Eine Spalte, mobil zuerst. */
+:root{--bg:#e9eef5;--ink:#141c27;--mute:#566273;--glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.4);--line:rgba(255,255,255,.85);--edge:rgba(30,50,90,.10);--shadow:rgba(30,50,90,.35);--accent:#2251d8;--onaccent:#fff;--pro:#0b8272;--con:#cf4a30;--free:#6d4fd0;--b1:#bfe3ff;--b2:#ffd9c7;--b3:#dcd3ff;--disp:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1017;--ink:#eef2f8;--mute:#9ba8ba;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.16);--edge:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.7);--accent:#86a6ff;--onaccent:#0b1017;--pro:#56d3c0;--con:#ff8d72;--free:#b7a2ff;--b1:#12365c;--b2:#4a2418;--b3:#2c2356}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1017;--ink:#eef2f8;--mute:#9ba8ba;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.16);--edge:rgba(255,255,255,.08);--shadow:rgba(0,0,0,.7);--accent:#86a6ff;--onaccent:#0b1017;--pro:#56d3c0;--con:#ff8d72;--free:#b7a2ff;--b1:#12365c;--b2:#4a2418;--b3:#2c2356}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at 8% 0%,var(--b1),transparent 60%),radial-gradient(55vmax 45vmax at 100% 20%,var(--b2),transparent 60%),radial-gradient(60vmax 50vmax at 40% 110%,var(--b3),transparent 60%)}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(30px,7vw,46px);font-weight:700}h2{font-size:clamp(24px,5.4vw,34px);font-weight:700}h3{font-size:19px;font-weight:700}
+p{margin:0}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px;display:flex;flex-direction:column;gap:14px}
+.wide{max-width:1040px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--line);border-radius:26px;box-shadow:inset 0 1px 0 var(--line),0 0 0 1px var(--edge),0 18px 40px -26px var(--shadow)}
+.card{padding:22px;display:flex;flex-direction:column;gap:14px}
+.lead{font-size:19px;color:var(--ink)}.mute{color:var(--mute)}.small{font-size:14.5px}
+.big{font-family:var(--disp);font-size:clamp(22px,5vw,28px);font-weight:500;line-height:1.25;text-wrap:balance}
+.stack{display:flex;flex-direction:column;gap:10px}.rowf{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.item{background:var(--glass2);border:1px solid var(--edge);border-radius:16px;padding:12px 14px}
+.item b{display:block}
+.kv{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid var(--edge)}
+.kv:first-child{border-top:0}.kv>b{font-weight:600}
+.num{font-family:var(--disp);font-weight:700;color:var(--accent)}
+.quote{font-family:var(--disp);font-size:20px;font-weight:500;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:13.5px;font-weight:600;background:var(--glass2);border:1px solid var(--edge);white-space:nowrap}
+.pro{color:var(--pro)}.con{color:var(--con)}.free{color:var(--free)}
+.tag{border-left:4px solid currentColor;padding-left:12px}
+.btn{appearance:none;border:1px solid var(--edge);background:var(--glass);border-radius:14px;padding:11px 16px;font-weight:600;cursor:pointer;min-height:46px;box-shadow:inset 0 1px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);color:var(--onaccent);border-color:transparent}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14.5px;border-radius:11px}
+.btn.danger{color:var(--con)}
+input[type=text],input[type=number],select{background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:11px 13px;min-height:46px;min-width:0;box-shadow:inset 0 1px 2px var(--edge)}
+label{font-weight:600;font-size:14.5px}
+.top{position:sticky;top:10px;z-index:5;padding:10px 14px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:6;width:min(728px,calc(100% - 24px));padding:8px;border-radius:22px;display:flex;gap:8px;align-items:center}
+.bar select{flex:1}
+.vote{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.vote button{appearance:none;border:1px solid var(--edge);background:var(--glass2);border-radius:13px;padding:8px 2px;min-height:60px;font-size:12px;line-height:1.15;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.vote button i{font-style:normal;font-family:var(--disp);font-size:17px}
+.vote button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.code{font-family:var(--disp);font-size:34px;font-weight:700;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.timer{display:flex;flex-direction:column;gap:10px;align-items:center}
+.tn{font-family:var(--disp);font-weight:700;font-size:clamp(64px,22vw,132px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tn.warn{color:var(--con)}.tn.over{color:var(--con)}
+.tbar{width:100%;height:8px;border-radius:9px;background:var(--edge);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:9px;transition:width .25s linear}
+.dist{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--edge)}
+.dist i{display:block;height:100%}
+.d1{background:var(--con)}.d2{background:var(--con);opacity:.5}.d3{background:var(--mute);opacity:.35}.d4{background:var(--pro);opacity:.5}.d5{background:var(--pro)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:7px 8px;text-align:center;border-top:1px solid var(--edge);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td.c1{color:var(--con);font-weight:700}td.c2{color:var(--con)}td.c3{color:var(--mute)}td.c4{color:var(--pro)}td.c5{color:var(--pro);font-weight:700}
+.sel{outline:2px solid var(--accent)}
+.now{outline:2px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:9}
+.dg{width:100%;max-width:430px;height:auto;align-self:center}
+.dg text{text-anchor:middle;font-family:var(--body);fill:var(--ink)}
+.dg .dg-h{font-weight:700;font-size:13px}.dg .dg-h.pro{fill:var(--pro)}.dg .dg-h.con{fill:var(--con)}.dg .dg-h.free{fill:var(--free)}
+.dg-n circle{fill:var(--glass);stroke-width:2.5}.dg-n.pro circle{stroke:var(--pro)}.dg-n.con circle{stroke:var(--con)}.dg-n.free circle{stroke:var(--free)}
+.dg-n.cur.pro circle{fill:var(--pro)}.dg-n.cur.con circle{fill:var(--con)}.dg-n.cur.free circle{fill:var(--free)}
+.dg .dg-n.cur .dg-i{fill:var(--bg)}.dg .dg-n.cur .dg-l{font-weight:700}.dg-n.done{opacity:.45}
+.dg .dg-i{font-family:var(--disp);font-weight:700;font-size:15px}.dg .dg-l{font-size:11px}
+.dg-e{stroke:var(--mute);stroke-width:1.6;fill:none}.dg-e.done{opacity:.35}.dg-a{fill:var(--mute)}
+.chain{display:flex;flex-direction:column}
+.ch{display:grid;grid-template-columns:40px 1fr;gap:12px;padding-bottom:14px;position:relative;align-items:start}
+.ch:last-child{padding-bottom:0}
+.ch>i{width:40px;height:40px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font:700 17px var(--disp);font-style:normal;color:var(--accent);background:var(--glass);position:relative;z-index:1}
+.ch:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--accent);opacity:.35}
+.ch b{display:block}.ch>div{padding-top:7px}
+ol.plain,ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<div id="app">
+  <main class="wrap"><section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p><p class="mute">Verbindung wird aufgebaut …</p></section></main>
+</div>
+<script>
+"use strict";
+/* ---------- Inhalte ---------- */
+const TOPICS=[
+{id:"01",cat:"Deutschland",thesis:"Die Angst vor einer Islamisierung Deutschlands ist eher Ausdruck mangelnden Vertrauens in die Kraft des Evangeliums als Ausdruck christlicher Verantwortung.",pro:["Gottvertrauen","Christen sollten darauf vertrauen, dass sich die Wahrheit und Kraft des Evangeliums unabhängig von gesellschaftlichen Mehrheitsverhältnissen durchsetzen kann. Muslimische Zuwanderung eröffnet zudem Möglichkeiten für gelebte Nächstenliebe und Mission."],con:["Bewahrungsverantwortung","Christen tragen Verantwortung für die Gesellschaft und die geistlichen Rahmenbedingungen zukünftiger Generationen. Gottvertrauen entbindet sie nicht von der Aufgabe, gesellschaftlichen Entwicklungen aktiv entgegenzuwirken, die sie als problematisch erkennen."]},
+{id:"02",cat:"Wirtschaft",thesis:"Es ist moralisch vertretbar, als deutscher Unternehmer seine Produktion aus Kostengründen ins Ausland zu verlagern und dafür Arbeitsplätze in Deutschland abzubauen.",pro:["Unternehmerische Freiheit","Ein Unternehmer trägt die Verantwortung für die langfristige Wettbewerbsfähigkeit und wirtschaftliche Zukunft seines Unternehmens. Dazu gehört die Freiheit, wirtschaftlich rationale Standortentscheidungen zu treffen."],con:["Gesellschaftliche Verantwortung","Unternehmer profitieren von der Infrastruktur, dem Bildungssystem und den gesellschaftlichen Rahmenbedingungen ihres Landes. Daraus entsteht eine moralische Verpflichtung gegenüber ihren Mitarbeitern und der Gesellschaft, die ihren Erfolg ermöglicht hat."]},
+{id:"03",cat:"Links vs. Rechts",thesis:"Die gesellschaftliche Ausgrenzung rechter politischer Meinungen gefährdet die Demokratie stärker als deren gesellschaftliche Akzeptanz.",pro:["Meinungspluralismus","Die gesellschaftliche Ausgrenzung politischer Überzeugungen kann Radikalisierung fördern, gesellschaftliche Spaltung vertiefen und das Vertrauen in demokratische Institutionen schwächen."],con:["Wehrhafte Demokratie","Eine Demokratie muss gesellschaftliche Grenzen gegenüber politischen Positionen ziehen dürfen, die ihre fundamentalen Werte gefährden. Eine zunehmende gesellschaftliche Akzeptanz kann auch zur Normalisierung extremistischer Denkweisen beitragen."],note:"Für die Moderation: zwischen demokratisch rechten, rechtsradikalen und rechtsextremen Positionen unterscheiden."},
+{id:"04",cat:"Gemeinde",thesis:"Ein Christ sollte sich einer Entscheidung seiner Gemeindeleitung unterordnen, auch wenn er sie persönlich für falsch hält, solange sie nicht ausdrücklich der Bibel widerspricht.",pro:["Geistliche Unterordnung","Gott überträgt geistlichen Leitern Verantwortung und Autorität. Die Bereitschaft zur Unterordnung trotz unterschiedlicher Überzeugungen ist Ausdruck von Demut, Vertrauen und gelebter Einheit."],con:["Geistliche Eigenverantwortung","Jeder Christ steht persönlich vor Gott in der Verantwortung, Entscheidungen zu prüfen und seinem Gewissen zu folgen. Geistliche Mündigkeit beinhaltet auch die Bereitschaft, Autoritäten zu widersprechen."]},
+{id:"05",cat:"Kinder und Bildung",thesis:"Der Staat sollte Kindern und Jugendlichen unter 16 Jahren die Nutzung sozialer Medien gesetzlich verbieten, auch gegen den Willen ihrer Eltern.",pro:["Staatliche Fürsorgepflicht","Der Staat trägt eine Verantwortung für den Schutz Minderjähriger vor Suchtmechanismen, psychischen Belastungen und schädlichen Einflüssen, auch wenn Eltern diese Risiken unterschätzen."],con:["Elterliche Erziehungshoheit","Eltern tragen die primäre Verantwortung für die Entwicklung ihrer Kinder. Sie sollten entsprechend der individuellen Reife ihrer Kinder selbst entscheiden dürfen, wann und wie diese soziale Medien nutzen."]},
+{id:"06",cat:"Beziehungen",thesis:"Ein Christ sollte an der Hochzeit seines besten Freundes teilnehmen, auch wenn dieser einen Mann heiratet.",pro:["Gelebte Nächstenliebe","Die Teilnahme kann Ausdruck von Freundschaft, persönlicher Wertschätzung und bedingungsloser Liebe sein, auch wenn man die Entscheidung des Freundes aus theologischer Sicht nicht teilt."],con:["Glaubenstreue","Wer die Ehe aus biblischer Überzeugung als Bund zwischen Mann und Frau versteht, kann die Teilnahme an einer Hochzeitsfeier als öffentliche Bekräftigung einer Verbindung verstehen, die dem eigenen Glaubensverständnis widerspricht."]},
+{id:"07",cat:"Gesundheit",thesis:"Jeder volljährige Bürger sollte das Recht haben, auf eine Krankenversicherung zu verzichten und das finanzielle Risiko einer Erkrankung selbst zu tragen.",pro:["Individuelle Selbstbestimmung","Ein mündiger Bürger sollte selbst über sein Einkommen, seine Gesundheitsvorsorge und seine persönliche Risikobereitschaft entscheiden dürfen. Freiheit beinhaltet auch das Recht, finanziell unvernünftige Entscheidungen zu treffen."],con:["Gesellschaftliche Solidarität","Schwere Erkrankungen sind unvorhersehbar und können die finanziellen Möglichkeiten eines Einzelnen übersteigen. Wenn insbesondere gesunde Menschen das Solidarsystem verlassen, gefährdet das die Finanzierung der Versorgung anderer."]}
+];
+const SCALE=[[5,"++","Stimme voll zu"],[4,"+","Stimme eher zu"],[3,"0","Neutral"],[2,"−","Stimme eher nicht zu"],[1,"−−","Stimme gar nicht zu"]];
+const SYM={1:"−−",2:"−",3:"0",4:"+",5:"++"};
+const kv=rows=>'<div>'+rows.map(r=>`<div class="kv"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
+const items=rows=>'<div class="stack">'+rows.map(r=>`<div class="item"><b>${r[0]}</b><span class="mute">${r[1]}</span></div>`).join('')+'</div>';
+const STRUCT={
+open:["Eröffnungsrede",["Status quo: Wie sieht die aktuelle Situation aus?","Problem: Welcher Konflikt besteht?","Position: Was vertreten wir?","Argumentation: Warum vertreten wir diese Position?","Konsequenz: Was folgt daraus?"]],
+mid:["Folgerede",["Auf die Argumente der Gegenseite eingehen.","Schwächen oder Widersprüche aufzeigen.","Eigene Argumente vertiefen oder ergänzen.","Zur eigenen These zurückführen."]],
+close:["Schlussrede",["Die zentralen Streitpunkte zusammenfassen.","Die stärksten Argumente beider Seiten gegeneinander abwägen.","Begründen, warum die eigene Position überzeugender ist.","Keine neuen Argumente einführen."]],
+free:["Freie Rede",["Die bisherigen Argumente bewerten und hinterfragen.","Aus eigener Perspektive ergänzen.","Eine eigene Position beziehen."]]};
+function E(s){return String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
+function chain(rows){return '<div class="chain">'+rows.map(r=>`<div class="ch"><i>${r[0]}</i><div><b>${r[1]}</b>${r[2]?`<span class="mute">${r[2]}</span>`:""}</div></div>`).join("")+"</div>"}
+function diagram(sp,cur){if(!sp.length)return"";const X={pro:86,con:254},R=24,pos=[],rows={pro:0,con:0};const fr=sp.filter(s=>s.team==="free").length;
+const nr=Math.max(sp.filter(s=>s.team==="pro").length,sp.filter(s=>s.team==="con").length,1);const fy=58+nr*86+6,r=fr>4?17:R;let fi=0;
+sp.forEach(s=>{if(s.team==="free"){const x=fr===1?170:fr===2?254-fi*168:296-fi*(252/(fr-1));pos.push([x,fy]);fi++}else{pos.push([X[s.team],58+rows[s.team]*86]);rows[s.team]++}});
+const H=fr?fy+62:58+(nr-1)*86+50;let ed="";
+for(let i=0;i<sp.length-1;i++){const a=pos[i],b=pos[i+1],ra=sp[i].team==="free"?r:R,rb=sp[i+1].team==="free"?r:R,cls=i<cur?"dg-e done":"dg-e";
+if(sp[i].team==="con"&&sp[i+1].team==="free"&&b[0]>200){ed+=`<path class="${cls}" d="M${a[0]+ra+2} ${a[1]+6} Q 340 ${(a[1]+b[1])/2} ${b[0]+rb+5} ${b[1]-8}" marker-end="url(#ah)"/>`;continue}
+const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;ed+=`<line class="${cls}" x1="${(a[0]+dx/d*(ra+2)).toFixed(1)}" y1="${(a[1]+dy/d*(ra+2)).toFixed(1)}" x2="${(b[0]-dx/d*(rb+5)).toFixed(1)}" y2="${(b[1]-dy/d*(rb+5)).toFixed(1)}" marker-end="url(#ah)"/>`}
+const nodes=sp.map((s,i)=>{const x=pos[i][0],y=pos[i][1],rr=s.team==="free"?r:R,st=i===cur?"cur":i<cur?"done":"",nm=String(s.name||"");return `<g class="dg-n ${s.team} ${st}"><circle cx="${x.toFixed(1)}" cy="${y}" r="${rr}"/><text class="dg-i" x="${x.toFixed(1)}" y="${y+5}">${i+1}</text><text class="dg-l" x="${x.toFixed(1)}" y="${y+rr+15}">${E(nm.length>11?nm.slice(0,10)+"…":nm)}</text></g>`}).join("");
+return `<svg class="dg" viewBox="0 0 344 ${H}" role="img" aria-label="Reihenfolge der Reden"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-a"/></marker></defs><text class="dg-h pro" x="86" y="18">Regierung</text><text class="dg-h con" x="254" y="18">Opposition</text>${ed}${nodes}${fr?`<text class="dg-h free" x="172" y="${H-4}">Freie Redner</text>`:""}</svg>`}
+const stc=k=>chain(STRUCT[k][1].map((x,i)=>{const p=x.split(": ");return p[1]?[i+1,p[0],p[1]]:[i+1,x]}));
+const GEN=[["pro","Eröffnung"],["con","Entgegnung"],["pro","Widerlegung"],["con","Widerlegung"],["free",""],["free",""],["free",""],["con","Schluss"],["pro","Schluss"]].map(x=>({team:x[0],name:x[1]}));
+const ol=a=>'<ol class="plain">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const STEPS=[
+{id:"lobby",label:"Ankommen"},
+{id:"ziel",label:"Ziel",time:"1 Min.",html:`<h2>Wir wollen der Wahrheit näherkommen.</h2>
+<p class="lead">Der tiefste Konflikt entsteht häufig dann, wenn zwei gute Werte miteinander konkurrieren und wir entscheiden müssen, welchem wir im konkreten Fall die höhere Priorität einräumen.</p>
+<p>Die eigentliche Herausforderung der Debatte besteht darin, überzeugend zu begründen, welcher Wert unter den gegebenen Umständen Vorrang haben sollte und warum.</p>`},
+{id:"w1",label:"Wahrheit: Begriffe",time:"2 Min.",html:`<h2>Was meinen wir mit Wahrheit?</h2>
+${kv([["Wahrheit","Was tatsächlich der Fall ist."],["Wahrnehmung","Wie ich die Wirklichkeit erlebe."],["Überzeugung","Was ich für wahr halte."],["Konsens","Worüber wir uns einig sind."]])}
+<h3>Drei Grundannahmen für unsere Debatte</h3>
+<ol class="plain"><li>Es gibt eine Wahrheit, die unabhängig von unserer persönlichen Meinung existiert.</li><li>Unsere Erkenntnis dieser Wahrheit ist begrenzt und durch Erfahrungen, Emotionen, Interessen und Prägungen beeinflusst.</li><li>Durch aufrichtigen Austausch, kritisches Hinterfragen und die Bereitschaft zur Korrektur können wir unsere Erkenntnis erweitern.</li></ol>
+<p class="quote">Wahrheit ist objektiv. Unsere Wahrnehmung ist subjektiv. Unsere Erkenntnis ist begrenzt.</p>`},
+{id:"w2",label:"Wahrheit: Perspektiven",time:"2 Min.",html:`<h2>Eine Wahrheit, viele Perspektiven</h2>
+<div class="stack"><div class="item"><b>„Ich bin der Weg und die Wahrheit und das Leben.“</b><span class="mute">Johannes 14,6</span></div><div class="item"><b>„Denn unser Wissen ist Stückwerk.“</b><span class="mute">1. Korinther 13,9</span></div></div>
+<h3>Relativismus</h3>
+<p>„Es gibt keine absolute Wahrheit.“ Beansprucht diese Aussage selbst absolute Gültigkeit, widerspricht sie sich. Gilt sie nur für den, der sie äußert, muss sie für andere keine Gültigkeit besitzen.</p>
+<h3>Kann jeder seine eigene Wahrheit haben?</h3>
+<p>Jeder Mensch hat seine eigene Perspektive auf die Wirklichkeit. Daraus folgt jedoch nicht, dass jeder seine eigene Wirklichkeit hat.</p>
+<p class="mute small">Dennoch ist die Welt eines jeden Menschen nur so groß wie die Vorstellungskraft seiner Gedanken.</p>`},
+{id:"t1",label:"Was ist eine Debatte?",time:"30 Sek.",html:`<h2>Was ist eine Debatte?</h2>
+<p class="lead">Ein strukturierter Austausch gegensätzlicher Positionen zu einer klar definierten These.</p>
+<p>Unser Ziel ist es, gemeinsam der Wahrheit näherzukommen. Dafür brauchen wir zwei Fähigkeiten:</p>
+${items([["Begründen","Die eigene Überzeugung logisch und verständlich begründen."],["Verstehen und korrigieren","Andere Überzeugungen verstehen, hinterfragen und die eigene Position korrigieren."]])}
+<p class="quote">Ein gutes Argument der Gegenseite ist eine Gelegenheit, die eigene Erkenntnis zu erweitern.</p>`},
+{id:"t2",label:"Aufbau der Debatte",time:"60 Sek.",html:`<h2>Wie ist eine Debatte aufgebaut?</h2>
+<p>Wir orientieren uns an der Offenen Parlamentarischen Debatte (OPD), vereinfacht für unsere Runde. Die Zahlen zeigen die Reihenfolge der Reden.</p>
+${diagram(GEN,-1)}
+<div class="stack"><div class="item pro tag"><b>Regierung</b><span class="mute">verteidigt die These.</span></div><div class="item con tag"><b>Opposition</b><span class="mute">widerspricht der These.</span></div><div class="item free tag"><b>Freie Redner</b><span class="mute">bewerten, hinterfragen und ergänzen die Argumente aus eigener Perspektive.</span></div></div>
+<p class="mute">Die Debatte entwickelt sich mit jeder Rede weiter. Jeder Redner geht auf das bereits Gesagte ein.</p>`},
+{id:"t3",label:"Aufbau einer Rede",time:"60 Sek.",html:`<h2>Wie strukturiere ich eine Rede?</h2>
+<p class="lead">Eine gute Rede hat einen klaren roten Faden.</p>
+<div class="grid2"><div class="item stack"><h3>Eröffnungsrede</h3>${stc("open")}</div><div class="item stack"><h3>Folgerede</h3>${stc("mid")}</div><div class="item stack"><h3>Schlussrede</h3>${stc("close")}</div></div>`},
+{id:"t4",label:"Aufbau eines Arguments",time:"45 Sek.",html:`<h2>Wie baue ich ein überzeugendes Argument?</h2>
+<p class="lead">Eine Behauptung allein ist noch kein Argument. Ein vollständiges Argument hat fünf Bausteine.</p>
+${chain([["S","Statement","Was behaupte ich?"],["E","Explanation","Warum ist das so?"],["I","Illustration","Woran lässt sich das verdeutlichen oder belegen?"],["E","Effect","Welche Auswirkungen hat das?"],["R","Relevance","Warum ist das für unsere These entscheidend?"]])}
+<p class="quote">Behaupte. Begründe. Belege. Zeige die Folgen. Erkläre die Relevanz.</p>`},
+{id:"t4b",label:"Argument: Beispiel",time:"45 Sek.",html:`<h2>Beispiel: Social-Media-Verbot unter 16</h2>
+${chain([["S","Statement","Ein gesetzliches Mindestalter für soziale Medien kann Kinder vor sozialem Gruppenzwang schützen."],["E","Explanation","Solange ein großer Teil des Freundeskreises soziale Medien nutzt, entsteht für einzelne Kinder ein erheblicher Druck, ebenfalls teilzunehmen."],["I","Illustration","Ein 13-jähriger Junge, dessen ganze Klasse über Instagram kommuniziert. Seine Eltern verbieten ihm die Nutzung. Er verpasst Verabredungen und gemeinsame Gesprächsthemen."],["E","Effect","Ein allgemeines Verbot könnte diesen Gruppenzwang reduzieren und Eltern dabei unterstützen, ihre Kinder vor einer zu frühen Nutzung zu schützen."],["R","Relevance","Damit könnte eine staatliche Regelung ein Problem lösen, das einzelne Eltern durch ihre Erziehungsentscheidungen nur schwer lösen können."]])}`},
+{id:"t5",label:"Widerlegen",time:"45 Sek.",html:`<h2>Wie widerlege ich ein Argument?</h2>
+<p>Eine Widerlegung kann an unterschiedlichen Stellen ansetzen.</p>
+${kv([["Wahrheit","Stimmt die Behauptung überhaupt?"],["Logik","Folgt die Schlussfolgerung tatsächlich aus der Begründung?"],["Beleg","Ist das Beispiel aussagekräftig oder nur ein Einzelfall?"],["Wirkung","Tritt der behauptete Effekt tatsächlich ein?"],["Gewichtung","Wie schwer wiegt der Effekt im Vergleich zu anderen Konsequenzen?"]])}
+<div class="item"><b>Steelmanning</b><span class="mute">Gib das Argument deines Gegenübers in seiner stärksten Form wieder, bevor du es widerlegst.</span></div>`},
+{id:"t6",label:"Guter Debattierer",time:"35 Sek.",html:`<h2>Was macht einen guten Debattierer aus?</h2>
+${kv([["Sachkenntnis","Sind die Aussagen fundiert und korrekt?"],["Argumentationslogik","Sind die Schlussfolgerungen nachvollziehbar?"],["Gesprächsfähigkeit","Wird auf die Gegenseite eingegangen?"],["Ausdrucksvermögen","Wird klar, präzise und überzeugend gesprochen?"],["Intellektuelle Redlichkeit","Werden Schwächen der eigenen Position und Stärken der Gegenseite anerkannt?"]])}
+<p class="quote">Die eigene Position mit voller Überzeugung vertreten und bereit sein, sie aufzugeben, wenn die Wahrheit es verlangt.</p>`},
+{id:"vote",label:"Themenwahl"},
+{id:"result",label:"Auswertung"},
+{id:"teams",label:"Teams und Vorbereitung"},
+{id:"debate",label:"Debatte"},
+{id:"end",label:"Abschluss",html:`<h2>Wer durch eine Debatte einen Irrtum erkennt, hat etwas gewonnen.</h2>
+<p class="lead">Unsere Aufgabe ist es, die eigene Position mit voller Überzeugung zu vertreten und gleichzeitig bereit zu sein, sie aufzugeben, wenn die Wahrheit es verlangt.</p>
+<div class="item"><b>„Eisen schärft Eisen, ebenso schärft ein Mann den andern.“</b><span class="mute">Sprüche 27,17</span></div>`}
+];
+const IX=Object.fromEntries(STEPS.map((s,i)=>[s.id,i]));
+
+/* ---------- Zustand ---------- */
+const T0=()=>({run:false,at:0,acc:0});
+const D={ep:0,ts:0,step:0,topic:null,roles:{},speechMin:4,freeMin:2,prepMin:10,sp:0,timer:T0()};
+let S=JSON.parse(JSON.stringify(D));
+let L={pid:"",ep:0,name:"",joined:false,votes:[0,0,0,0,0,0,0],myId:null,step:0};
+let people=new Map();
+let isAdmin=false,preview=false,sendFail=false,sending=false,sentOk=false;
+let live=false,definitive=false,slow=false,needRender=false,lastStep=-1;
+let editId=null,armReset=false,formErr="",saveErr="";
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").trim().toLowerCase();
+const topic=id=>TOPICS.find(t=>t.id===id)||null;
+const tIdx=id=>TOPICS.findIndex(t=>t.id===id);
+function saveLocal(){try{localStorage.setItem("vb-debatte-v1",JSON.stringify(L))}catch(e){}}
+function loadLocal(d){try{const s=JSON.parse(localStorage.getItem("vb-debatte-v1")||"null");if(s&&Array.isArray(s.votes))L=Object.assign(L,s)}catch(e){}if(d&&Array.isArray(d.votes))L=Object.assign(L,d)}
+
+/* ---------- Logik ---------- */
+function votesOf(p){return Array.isArray(p?.votes)?p.votes:[]}
+function stats(i){const v=[...people.values()].map(p=>+votesOf(p)[i]||0).filter(x=>x>=1&&x<=5);const n=v.length;const c=[0,0,0,0,0,0];let P=0,C=0,sum=0;v.forEach(x=>{c[x]++;sum+=x-3;P+=Math.max(0,x-3);C+=Math.max(0,3-x)});const mean=n?sum/n:0;const sd=n?Math.sqrt(v.reduce((a,x)=>a+(x-3-mean)**2,0)/n):0;return{n,c,mean,sd,P,C,k:n?Math.min(P,C)/n:0}}
+function ranking(){return TOPICS.map((t,i)=>({t,i,s:stats(i)})).sort((a,b)=>b.s.k-a.s.k||b.s.sd-a.s.sd)}
+function suggest(id){const i=tIdx(id),r={};const v=[...people.entries()].map(([pid,p])=>[pid,+votesOf(p)[i]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const k=Math.min(3,Math.floor(v.length/2));v.forEach(([pid],j)=>{r[pid]=j<k?"pro"+(j+1):j>=v.length-k?"con"+(v.length-j):"free"});return r}
+function team(t){return Object.entries(S.roles||{}).filter(([pid,r])=>r&&r.startsWith(t)&&people.has(pid)).sort((a,b)=>a[1].localeCompare(b[1])).map(([pid])=>pid)}
+function speeches(){const pro=team("pro"),con=team("con"),fr=team("free"),out=[];const nm=pid=>people.get(pid)?.name||"?";
+const add=(pid,t,kind,label)=>out.push({pid,name:nm(pid),team:t,kind,label,dur:(t==="free"?S.freeMin:S.speechMin)*60});
+if(pro[0])add(pro[0],"pro","open","Eröffnungsrede");
+if(con[0])add(con[0],"con","open","Eröffnungsrede und Entgegnung");
+const pm=pro.slice(1,-1),cm=con.slice(1,-1);for(let i=0;i<Math.max(pm.length,cm.length);i++){if(pm[i])add(pm[i],"pro","mid","Widerlegung und neue Argumente");if(cm[i])add(cm[i],"con","mid","Widerlegung und neue Argumente")}
+fr.forEach(p=>add(p,"free","free","Eigene Position und kritische Einordnung"));
+if(con.length>1)add(con[con.length-1],"con","close","Schlussrede");
+if(pro.length>1)add(pro[pro.length-1],"pro","close","Schlussrede");
+return out}
+const TEAM={pro:"Regierung",con:"Opposition",free:"Freie Rede"};
+function elapsed(){const t=S.timer||T0();return((+t.acc||0)+(t.run?Date.now()-(+t.at||0):0))/1000}
+function fmt(s){const neg=s<0;s=Math.abs(Math.round(s));return(neg?"+":"")+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function resolveMe(){if(L.pid&&people.has(L.pid)){L.myId=L.pid;return}if(L.myId&&people.has(L.myId))return;L.myId=null;if(L.name){for(const[pid,p]of people)if(norm(p.name)===norm(L.name)){L.myId=pid;break}}}
+
+/* ---------- Senden ---------- */
+const ROOM="40189c87bc2b72bd18",KEY="2b4b4effc4",NT="https://ntfy.sh/",TS="vb"+ROOM+"s",TP="vb"+ROOM+"p";
+const clone=o=>JSON.parse(JSON.stringify(o));
+let pq=Promise.resolve();
+function post(topic,obj){const body=JSON.stringify(obj);const go=()=>fetch(NT+topic,{method:"POST",body}).then(r=>{if(!r.ok)throw new Error(r.status)});const p=pq.then(go).catch(()=>new Promise(r=>setTimeout(r,2500)).then(go));pq=p.catch(()=>{});return p}
+function push(){S.ts=Date.now();post(TS,S).then(()=>{if(saveErr){saveErr="";render()}},()=>{saveErr="Senden fehlgeschlagen. Bitte Verbindung prüfen und den Schritt noch einmal auslösen.";render()})}
+function act(fn){if(!definitive)return;fn();push();render()}
+function setStep(i){act(()=>{S.step=Math.max(0,Math.min(STEPS.length-1,i));S.timer=T0()})}
+let rawP=[];
+function rebuild(){const m=new Map(),g=new Map();rawP.forEach(x=>{if((x.ep||0)!==(S.ep||0))return;if((x.at||0)<(g.get(x.id)||0))return;g.set(x.id,x.at||0);if(x.del)m.delete(x.id);else m.set(x.id,{name:String(x.name||"").slice(0,40),votes:Array.isArray(x.votes)?x.votes.slice(0,7).map(v=>+v||0):[],at:x.at})});people=m;resolveMe()}
+function gotP(x){if(!x||typeof x.id!=="string")return;rawP.push(x);if(rawP.length>600)rawP.splice(0,200);rebuild()}
+function sendP(x){x.at=Date.now();x.ep=S.ep||0;gotP(x);return post(TP,x)}
+function gotS(x){if(!x||typeof x.step!=="number"||(x.ts||0)<=(S.ts||0))return;S=Object.assign(clone(D),x);if(!S.roles||typeof S.roles!=="object")S.roles={};if(!S.timer)S.timer=T0();if((L.ep||0)!==(S.ep||0)){L.votes=[0,0,0,0,0,0,0];L.joined=false;L.myId=null;L.ep=S.ep||0;sentOk=false;sendFail=false;saveLocal()}rebuild()}
+function saveMine(){saveLocal();if(!L.joined||!L.name)return;sending=true;sendP({id:L.pid,name:L.name.slice(0,40),votes:L.votes.slice(0,7)}).then(()=>{sending=false;sentOk=true;sendFail=false},()=>{sending=false;sendFail=true}).then(()=>{const vs=document.getElementById("vstat");if(vs)vs.innerHTML=voteStatus();else render()})}
+function adminSavePerson(){const n=document.getElementById("pn"),c=document.getElementById("pc");const name=(n?.value||"").trim(),code=(c?.value||"").replace(/\D/g,"");formErr="";if(!name){formErr="Bitte einen Namen eintragen.";return render(true)}if(code&&!/^[1-5]{7}$/.test(code)){formErr="Der Code hat 7 Ziffern von 1 bis 5.";return render(true)}
+const id=editId||("m"+Date.now().toString(36));const old=people.get(id);const votes=code?code.split("").map(Number):(old?votesOf(old):[0,0,0,0,0,0,0]);editId=null;sendP({id,name:name.slice(0,40),votes}).catch(()=>{formErr="Konnte nicht gesendet werden. Bitte noch einmal versuchen.";render(true)});render(true)}
+function adminDelPerson(id){sendP({id,del:true}).catch(()=>{});if(S.roles&&S.roles[id])act(()=>{delete S.roles[id]});else render(true)}
+function resetAll(){armReset=false;S=clone(D);S.ep=Date.now();L.ep=S.ep;rawP=[];rebuild();push();render(true)}
+
+/* ---------- Bausteine ---------- */
+function timerBox(dur){return `<div class="timer" data-dur="${dur}"><div class="tn" data-tn>${fmt(dur-elapsed())}</div><div class="tbar"><i data-tb></i></div></div>`}
+function topicCard(t,full){if(!t)return"";return `<section class="glass card"><div class="rowf"><span class="pill">Thema ${t.id}</span><span class="pill">${esc(t.cat)}</span></div><p class="big">${esc(t.thesis)}</p>${full?`<div class="stack"><div class="item pro tag"><b>Regierung: ${esc(t.pro[0])}</b><span class="mute">${esc(t.pro[1])}</span></div><div class="item con tag"><b>Opposition: ${esc(t.con[0])}</b><span class="mute">${esc(t.con[1])}</span></div></div>`:""}</section>`}
+function teamList(){const row=(t)=>{const ids=team(t);if(!ids.length)return"";return `<div class="item ${t} tag"><b>${TEAM[t]}</b><span class="mute">${ids.map((pid,i)=>esc(people.get(pid)?.name||"?")+(t==="free"?"":" ("+(i+1)+")")).join(", ")}</span></div>`};return `<div class="stack">${row("pro")}${row("con")}${row("free")}</div>`}
+function orderList(sp,cur,clickable){return `<div class="stack">${sp.map((x,i)=>`<${clickable?'button data-act="sp" data-i="'+i+'"':"div"} class="item rowf sp ${i===cur?"now":""}" style="text-align:left;width:100%;${clickable?"cursor:pointer;":""}"><span><b>${i+1}. ${esc(x.name)}</b><span class="mute small">${esc(x.label)}</span></span><span class="pill ${x.team}">${x.team==="pro"?"Regierung":x.team==="con"?"Opposition":"Frei"}</span></${clickable?"button":"div"}>`).join("")}</div>`}
+function slide(st){return `<section class="glass card">${st.html}</section>`}
+
+/* ---------- Teilnehmer ---------- */
+function pView(){const selfPaced=!live;const i=selfPaced?Math.min(L.step,IX.vote):S.step;const st=STEPS[i];let h="";
+if(selfPaced&&slow)h+=`<div class="item small mute">Keine Live-Verbindung. Du kannst selbst blättern. Sobald die Verbindung steht, folgst du automatisch dem Moderator.</div>`;
+if(st.id==="lobby"||(st.id==="vote"&&!(L.joined&&L.name)))h+=pLobby();else if(st.html)h+=slide(st);else if(st.id==="vote")h+=pVote();else if(st.id==="result")h+=`<section class="glass card"><h2>Die Auswertung läuft</h2><p class="lead">Gleich erfährst du, welches Thema wir debattieren und welche Rolle du hast.</p></section>`;else if(st.id==="teams")h+=pTeams();else if(st.id==="debate")h+=pDebate();
+let nav="";if(selfPaced)nav=`<nav class="bar glass"><button class="btn" data-act="lprev" ${i<=0?"disabled":""}>Zurück</button><span class="mute small" style="flex:1;text-align:center">${esc(st.label)}</span><button class="btn primary" data-act="lnext" ${i>=IX.vote?"disabled":""}>Weiter</button></nav>`;
+if(preview)nav+=`<button class="btn primary fab" data-act="preview">Zur Moderation</button>`;
+return `<main class="wrap">${h}</main>${nav}`}
+function pLobby(){const j=L.joined&&L.name;return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p>${j?`<p>Schön, dass du da bist, <b>${esc(L.name)}</b>. Gleich geht es los.</p><div><button class="btn sm" data-act="rename">Namen ändern</button></div>`:`<div class="stack"><label for="nm">Dein Name</label><input type="text" id="nm" maxlength="40" autocomplete="given-name" value="${esc(L.name)}" placeholder="Vorname"><button class="btn primary" data-act="join">Ich bin dabei</button></div>`}</section>`}
+function voteStatus(){const n=L.votes.filter(Boolean).length;if(n<7)return `<p><b>${n} von 7</b> beantwortet.</p>`;if(live&&sending&&!sendFail)return `<p class="mute">Wird gespeichert …</p>`;if(live&&sentOk&&!sendFail)return `<p><b>Gespeichert.</b> Du kannst deine Antworten noch ändern, bis die Auswertung startet.</p>`;return `<p>Zeig dem Moderator deinen Code:</p><div class="code">${L.votes.join("")}</div><p class="mute small">Name: ${esc(L.name||"bitte dazusagen")}</p>`}
+function pVote(){return `<section class="glass card"><h2>Wie stehst du zu diesen Thesen?</h2><p class="mute">Bewerte alle sieben. Daraus ergeben sich Thema und Teams.</p></section>
+${TOPICS.map((t,i)=>`<section class="glass card" data-tc="${i}"><div class="rowf"><span class="pill">${t.id}</span><span class="pill">${esc(t.cat)}</span></div><p class="big" style="font-size:20px">${esc(t.thesis)}</p><p class="small mute"><span class="pro">${esc(t.pro[0])}</span> vs. <span class="con">${esc(t.con[0])}</span></p><div class="vote" role="group" aria-label="Bewertung">${SCALE.map(s=>`<button data-act="v" data-t="${i}" data-v="${s[0]}" class="${L.votes[i]===s[0]?"on":""}" aria-pressed="${L.votes[i]===s[0]}"><i>${s[1]}</i>${s[2].replace("Stimme ","")}</button>`).join("")}</div></section>`).join("")}
+<section class="glass card" id="vstat">${voteStatus()}</section>`}
+function whoAmI(){if(!people.size)return"";return `<section class="glass card"><h3>Wer bist du?</h3><div class="rowf">${[...people.entries()].map(([pid,p])=>`<button class="btn sm" data-act="me" data-id="${esc(pid)}">${esc(p.name)}</button>`).join("")}</div></section>`}
+function pTeams(){const t=topic(S.topic),me=L.myId,r=(S.roles||{})[me]||"";let h=topicCard(t,false);
+if(!me)h+=whoAmI();
+else if(!r)h+=`<section class="glass card"><h2>Du hörst diesmal zu</h2><p class="mute">Für dich ist keine Rede eingeteilt.</p><div><button class="btn sm" data-act="notme">Ich bin jemand anderes</button></div></section>`;
+else{const tm=r.replace(/\d/,""),ids=team(tm),pos=ids.indexOf(me),kind=tm==="free"?"free":pos===0?"open":pos===ids.length-1?"close":"mid";const side=tm==="pro"?t?.pro:tm==="con"?t?.con:null;
+h+=`<section class="glass card"><p class="mute">${esc(people.get(me)?.name||"")}, deine Rolle</p><h1 class="${tm}">${TEAM[tm]}</h1><div class="rowf"><span class="pill">${STRUCT[kind][0]}</span>${tm!=="free"?`<span class="pill">Redner ${pos+1} von ${ids.length}</span>`:""}</div>${side?`<div class="item ${tm} tag"><b>${esc(side[0])}</b><span class="mute">${esc(side[1])}</span></div>`:`<p>Du bewertest, hinterfragst und ergänzt die Argumente beider Seiten aus deiner eigenen Perspektive.</p>`}<p class="small mute">Wer im Team welche Rede hält, entscheidet ihr gemeinsam. Sagt dem Moderator Bescheid, wenn ihr tauscht.</p></section>
+<section class="glass card"><h3>Deine ${STRUCT[kind][0]}</h3>${stc(kind)}</section>`}
+h+=`<section class="glass card"><h3>Vorbereitungszeit</h3>${timerBox(S.prepMin*60)}</section><section class="glass card"><h3>Ablauf der Debatte</h3>${diagram(speeches(),-1)||teamList()}</section>`;return h}
+function pDebate(){const sp=speeches(),cur=Math.min(S.sp||0,sp.length-1),x=sp[cur],me=L.myId;let h="";
+if(!x)return topicCard(topic(S.topic),false)+`<section class="glass card"><p>Die Rednerliste wird noch erstellt.</p></section>`;
+const mine=me&&x.pid===me;const nx=sp[cur+1];const myNext=me?sp.findIndex((s,i)=>i>cur&&s.pid===me):-1;
+h+=`<section class="glass card ${mine?"now":""}"><div class="rowf sp"><span class="pill ${x.team}">${TEAM[x.team]}</span><span class="pill">Rede ${cur+1} von ${sp.length}</span></div><h1>${esc(x.name)}</h1><p class="mute">${esc(x.label)}</p>${mine?`<p class="lead"><b>Du bist dran.</b></p>`:""}${timerBox(x.dur)}${nx?`<p class="mute small">Danach: ${esc(nx.name)}, ${TEAM[nx.team]}</p>`:""}${!mine&&myNext>0?`<p class="small"><b>Du bist in ${myNext-cur} ${myNext-cur===1?"Rede":"Reden"} dran.</b></p>`:""}</section>`;
+h+=`<section class="glass card"><p class="small mute">Thema ${esc(topic(S.topic)?.id||"")}</p><p>${esc(topic(S.topic)?.thesis||"")}</p></section><section class="glass card"><h3>Ablauf</h3>${diagram(sp,cur)}</section>`;
+if(!me)h+=whoAmI();return h}
+
+/* ---------- Moderation ---------- */
+function aView(){const st=STEPS[S.step];let c="";
+if(st.id==="lobby")c=aLobby();else if(st.html)c=slide(st)+(st.time?`<p class="mute small" style="padding:0 8px">Richtzeit ${st.time}</p>`:"");else if(st.id==="vote")c=aVote();else if(st.id==="result")c=aResult();else if(st.id==="teams")c=aTeams();else if(st.id==="debate")c=aDebate();
+const nextOk=definitive&&S.step<STEPS.length-1&&!(st.id==="result"&&!S.topic);
+const nextLabel=st.id==="vote"?"Auswerten":st.id==="result"?"Teams zeigen":st.id==="teams"?"Debatte starten":"Weiter";
+return `<main class="wrap wide"><header class="top glass"><div><b>Moderation</b> <span class="mute small">Schritt ${S.step+1}/${STEPS.length} · ${esc(st.label)}</span></div><div class="rowf"><span class="pill">${people.size} Teilnehmer</span><button class="btn sm" data-act="preview">Teilnehmer-Ansicht</button></div></header>
+${!definitive?`<div class="item small">${slow?"Die gespeicherten Daten sind noch nicht erreichbar. Bitte Verbindung prüfen.":"Verbindung wird aufgebaut …"}</div>`:""}${saveErr?`<div class="item small con">${saveErr}</div>`:""}${c}</main>
+<nav class="bar glass"><button class="btn" data-act="prev" ${S.step<=0||!definitive?"disabled":""}>Zurück</button><select id="jump" aria-label="Schritt wählen">${STEPS.map((s,i)=>`<option value="${i}" ${i===S.step?"selected":""}>${i+1}. ${esc(s.label)}</option>`).join("")}</select><button class="btn primary" data-act="next" ${nextOk?"":"disabled"}>${nextLabel}</button></nav>`}
+function peoplePanel(withVotes){const e=editId?people.get(editId):null;return `<section class="glass card"><div class="rowf sp"><h3>Teilnehmer</h3><span class="mute small">${people.size} eingetragen</span></div>
+<div class="stack">${[...people.entries()].map(([pid,p])=>{const n=votesOf(p).filter(Boolean).length;return `<div class="item rowf sp"><span><b>${esc(p.name)}</b>${withVotes?`<span class="small ${n===7?"pro":"mute"}">${n} von 7 bewertet</span>`:""}</span><span class="rowf"><button class="btn sm" data-act="pedit" data-id="${esc(pid)}">Bearbeiten</button><button class="btn sm danger" data-act="pdel" data-id="${esc(pid)}" aria-label="${esc(p.name)} entfernen">Entfernen</button></span></div>`}).join("")||'<p class="mute">Noch niemand da.</p>'}</div>
+<div class="stack"><label for="pn">${editId?"Teilnehmer bearbeiten":"Teilnehmer von Hand eintragen"}</label><div class="rowf"><input type="text" id="pn" maxlength="40" placeholder="Name" style="flex:2 1 140px" value="${esc(e?.name||"")}"><input type="text" id="pc" inputmode="numeric" maxlength="7" placeholder="Code, z. B. 5241332" style="flex:1 1 150px" value="${e&&votesOf(e).every(Boolean)&&votesOf(e).length===7?votesOf(e).join(""):""}"><button class="btn primary" data-act="psave">${editId?"Speichern":"Hinzufügen"}</button>${editId?'<button class="btn" data-act="pcancel">Abbrechen</button>':""}</div>${formErr?`<p class="con small">${formErr}</p>`:""}<p class="mute small">Der Code ist die Bewertung der Thesen 01 bis 07 als Ziffern: 5 = stimme voll zu, 1 = stimme gar nicht zu. Er erscheint auf dem Handy, falls das Senden einmal nicht klappt.</p></div></section>`}
+function shareBox(){const u=location.origin+location.pathname;let qr="";try{if(window.qrcode){const q=qrcode(0,"M");q.addData(u);q.make();qr=q.createSvgTag({cellSize:5,margin:2,scalable:true})}}catch(e){}
+return `<section class="glass card"><h3>Link für die Teilnehmer</h3>${qr?`<div style="width:190px;background:#fff;border-radius:14px;padding:6px;line-height:0">${qr}</div>`:""}<p style="word-break:break-all"><b>${esc(u)}</b></p><div><button class="btn sm" data-act="copy">Link kopieren</button></div><p class="mute small">Deinen eigenen Moderations-Link mit #mod am Ende gibst du nicht weiter.</p></section>`}
+function aLobby(){return `<section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p><p class="mute">Die Teilnehmer öffnen den Link, tragen ihren Namen ein und folgen dir dann Schritt für Schritt.</p></section>${shareBox()}${peoplePanel(false)}
+<section class="glass card"><h3>Neu beginnen</h3><p class="mute small">Löscht alle Teilnehmer, Bewertungen und Einstellungen.</p><div>${armReset?'<button class="btn danger" data-act="reset2">Wirklich alles löschen</button> <button class="btn" data-act="reset0">Abbrechen</button>':'<button class="btn" data-act="reset1">Alles zurücksetzen</button>'}</div></section>`}
+function aVote(){const done=[...people.values()].filter(p=>votesOf(p).filter(Boolean).length===7).length;return `<section class="glass card"><h2>Themenwahl läuft</h2><p class="lead">${done} von ${people.size} haben alle sieben Thesen bewertet.</p></section>${peoplePanel(true)}`}
+function distBar(s){return `<div class="dist" role="img" aria-label="Verteilung">${[1,2,3,4,5].map(v=>s.c[v]?`<i class="d${v}" style="width:${s.c[v]/s.n*100}%"></i>`:"").join("")}</div><div class="rowf sp small mute"><span>${s.c[1]+s.c[2]} dagegen</span><span>${s.c[3]} neutral</span><span>${s.c[4]+s.c[5]} dafür</span></div>`}
+function aResult(){const rk=ranking(),best=rk[0];const any=rk.some(r=>r.s.n);
+let h=`<section class="glass card"><h2>Auswertung</h2><p class="mute">Kontroverse zeigt, wie stark beide Lager besetzt sind: 100 % heißt, die Gruppe ist hälftig voll dafür und voll dagegen. Die Teilnehmer sehen diese Seite nicht.</p></section>`;
+if(!any)h+=`<section class="glass card"><p>Noch keine Bewertungen. Geh einen Schritt zurück oder trag Codes von Hand ein.</p></section>`;
+h+=`<div class="grid2">${rk.map((r,j)=>`<section class="glass card ${S.topic===r.t.id?"sel":""}"><div class="rowf sp"><span class="rowf"><span class="pill">${r.t.id}</span><b>${esc(r.t.cat)}</b></span>${j===0&&r.s.k>0?'<span class="pill pro">Empfehlung</span>':""}</div><p class="small">${esc(r.t.thesis)}</p><div class="rowf sp"><span><span class="num" style="font-size:26px">${Math.round(r.s.k*100)} %</span> <span class="mute small">Kontroverse</span></span><span class="mute small">Ø ${(r.s.mean>0?"+":"")+r.s.mean.toFixed(1).replace(".",",")} · Streuung ${r.s.sd.toFixed(1).replace(".",",")}</span></div>${r.s.n?distBar(r.s):""}<button class="btn ${S.topic===r.t.id?"":"primary"}" data-act="pick" data-id="${r.t.id}">${S.topic===r.t.id?"Gewählt (Teams neu vorschlagen)":"Dieses Thema wählen"}</button></section>`).join("")}</div>`;
+h+=`<section class="glass card"><h3>Einzelbewertungen</h3><div class="scroll"><table><thead><tr><th>Name</th>${TOPICS.map(t=>`<th>${t.id}</th>`).join("")}</tr></thead><tbody>${[...people.values()].map(p=>`<tr><td>${esc(p.name)}</td>${TOPICS.map((t,i)=>{const v=+votesOf(p)[i]||0;return `<td class="c${v}">${v?SYM[v]:"·"}</td>`}).join("")}</tr>`).join("")}<tr><th>Ø</th>${TOPICS.map((t,i)=>{const s=stats(i);return `<th>${s.n?(s.mean>0?"+":"")+s.mean.toFixed(1).replace(".",","):"·"}</th>`}).join("")}</tr></tbody></table></div><p class="mute small">++ stimme voll zu · + eher zu · 0 neutral · − eher nicht zu · −− gar nicht zu</p></section>`;
+if(S.topic)h+=topicCard(topic(S.topic),true)+(topic(S.topic).note?`<div class="item small">${esc(topic(S.topic).note)}</div>`:"")+roleEditor()+settings();
+return h}
+function roleEditor(){const i=tIdx(S.topic);const opts=[["","Keine Rede"],["pro1","Regierung 1"],["pro2","Regierung 2"],["pro3","Regierung 3"],["con1","Opposition 1"],["con2","Opposition 2"],["con3","Opposition 3"],["free","Freie Rede"]];
+return `<section class="glass card"><div class="rowf sp"><h3>Rollen</h3><button class="btn sm" data-act="sugg">Vorschlag neu berechnen</button></div><p class="mute small">Vorschlag: die stärksten Zustimmer bilden die Regierung, die stärksten Ablehner die Opposition, alle anderen reden frei. Die Nummer ist die Reihenfolge im Team: 1 eröffnet, die höchste hält die Schlussrede.</p><div class="stack">${[...people.entries()].map(([pid,p])=>{const v=+votesOf(p)[i]||0,r=(S.roles||{})[pid]||"";return `<div class="item rowf sp"><span><b>${esc(p.name)}</b><span class="small mute">Bewertung: ${v?SYM[v]:"keine"}</span></span><select data-role="${esc(pid)}" aria-label="Rolle von ${esc(p.name)}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===r?"selected":""}>${o[1]}</option>`).join("")}</select></div>`}).join("")}</div>${teamList()}</section>`}
+function settings(){const f=(id,l,v)=>`<div class="stack" style="flex:1 1 130px"><label for="${id}">${l}</label><input type="number" id="${id}" data-set="${id}" min="0.5" max="60" step="0.5" value="${v}"></div>`;return `<section class="glass card"><h3>Zeiten in Minuten</h3><div class="rowf">${f("speechMin","Rede",S.speechMin)}${f("freeMin","Freie Rede",S.freeMin)}${f("prepMin","Vorbereitung",S.prepMin)}</div></section>`}
+function tCtl(){const t=S.timer||T0();return `<div class="rowf" style="justify-content:center"><button class="btn primary" data-act="tgo">${t.run?"Pause":elapsed()>0?"Weiter":"Start"}</button><button class="btn" data-act="trs">Zurücksetzen</button></div>`}
+function aTeams(){return topicCard(topic(S.topic),false)+`<section class="glass card"><h3>Vorbereitungszeit</h3>${timerBox(S.prepMin*60)}${tCtl()}</section>`+roleEditor()+settings()}
+function aDebate(){const sp=speeches(),cur=Math.min(S.sp||0,Math.max(0,sp.length-1)),x=sp[cur];
+if(!x)return `<section class="glass card"><p>Es sind noch keine Redner eingeteilt.</p></section>`+roleEditor();
+return `<section class="glass card"><div class="rowf sp"><span class="pill ${x.team}">${TEAM[x.team]}</span><span class="pill">Rede ${cur+1} von ${sp.length}</span></div><h1>${esc(x.name)}</h1><p class="mute">${esc(x.label)}</p>${timerBox(x.dur)}${tCtl()}<div class="rowf" style="justify-content:center"><button class="btn" data-act="spp" ${cur<=0?"disabled":""}>Vorherige Rede</button><button class="btn" data-act="spn" ${cur>=sp.length-1?"disabled":""}>Nächste Rede</button></div></section>
+<section class="glass card"><p class="small mute">Thema ${esc(topic(S.topic)?.id||"")}</p><p>${esc(topic(S.topic)?.thesis||"")}</p></section>
+<section class="glass card"><h3>Ablauf</h3>${diagram(sp,cur)}${orderList(sp,cur,true)}</section>${roleEditor()}${settings()}`}
+
+/* ---------- Rendern ---------- */
+function render(force){const a=document.activeElement;if(!force&&a&&app.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName)){needRender=true;return}needRender=false;
+const admin=isAdmin&&!preview;app.innerHTML=admin?aView():pView();
+const s=admin?S.step:(live?S.step:L.step);if(s!==lastStep){lastStep=s;window.scrollTo(0,0)}tick()}
+function tick(){const el=elapsed();document.querySelectorAll("[data-dur]").forEach(b=>{const d=+b.dataset.dur,r=d-el,tn=b.querySelector("[data-tn]"),tb=b.querySelector("[data-tb]");const txt=fmt(r);if(tn.textContent!==txt)tn.textContent=txt;tn.classList.toggle("warn",r<=30&&r>=0);tn.classList.toggle("over",r<0);tb.style.width=Math.max(0,Math.min(100,r/d*100))+"%"})}
+setInterval(tick,250);
+app.addEventListener("focusout",()=>{if(needRender)setTimeout(()=>render(),50)});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="nm")app.querySelector('[data-act="join"]')?.click();if(e.target.id==="pn"||e.target.id==="pc")adminSavePerson()}});
+app.addEventListener("change",e=>{const t=e.target;
+if(t.id==="jump"){t.blur();setStep(+t.value)}
+else if(t.dataset.role!==undefined){t.blur();act(()=>{S.roles=S.roles||{};if(t.value)S.roles[t.dataset.role]=t.value;else delete S.roles[t.dataset.role];S.sp=0})}
+else if(t.dataset.set){const v=Math.max(.5,Math.min(60,parseFloat(String(t.value).replace(",","."))||1));t.blur();act(()=>{S[t.dataset.set]=v})}});
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const a=b.dataset.act;
+if(a==="v"){const i=+b.dataset.t,v=+b.dataset.v;L.votes[i]=v;b.parentElement.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});const vs=document.getElementById("vstat");if(vs)vs.innerHTML=voteStatus();saveLocal();clearTimeout(saveMine.t);saveMine.t=setTimeout(saveMine,1500);return}
+if(a==="join"){const n=(document.getElementById("nm")?.value||"").trim();if(!n)return;L.name=n;L.joined=true;resolveMe();saveMine();return render(true)}
+if(a==="rename"){L.joined=false;saveLocal();return render(true)}
+if(a==="lprev"){L.step=Math.max(0,L.step-1);saveLocal();return render(true)}
+if(a==="lnext"){L.step=Math.min(IX.vote,L.step+1);saveLocal();return render(true)}
+if(a==="me"){L.myId=b.dataset.id;saveLocal();return render(true)}
+if(a==="notme"){L.myId=null;L.name="";saveLocal();return render(true)}
+if(a==="preview"){preview=!preview;return render(true)}
+if(a==="copy"){try{navigator.clipboard.writeText(location.origin+location.pathname).then(()=>{b.textContent="Kopiert"},()=>{})}catch(e){}return}
+if(!isAdmin)return;
+if(a==="prev")return setStep(S.step-1);
+if(a==="next")return setStep(S.step+1);
+if(a==="psave")return adminSavePerson();
+if(a==="pcancel"){editId=null;formErr="";return render(true)}
+if(a==="pedit"){editId=b.dataset.id;formErr="";return render(true)}
+if(a==="pdel")return adminDelPerson(b.dataset.id);
+if(a==="reset1"){armReset=true;return render(true)}
+if(a==="reset0"){armReset=false;return render(true)}
+if(a==="reset2")return resetAll();
+if(a==="pick")return act(()=>{S.topic=b.dataset.id;S.roles=suggest(S.topic);S.sp=0});
+if(a==="sugg")return act(()=>{S.roles=suggest(S.topic);S.sp=0});
+if(a==="tgo")return act(()=>{const t=S.timer||T0();S.timer=t.run?{run:false,at:0,acc:(+t.acc||0)+Date.now()-(+t.at||0)}:{run:true,at:Date.now(),acc:+t.acc||0}});
+if(a==="trs")return act(()=>{S.timer=T0()});
+if(a==="spp")return act(()=>{S.sp=Math.max(0,(S.sp||0)-1);S.timer=T0()});
+if(a==="spn")return act(()=>{S.sp=(S.sp||0)+1;S.timer=T0()});
+if(a==="sp")return act(()=>{S.sp=+b.dataset.i;S.timer=T0()});
+});
+
+/* ---------- Verbinden ---------- */
+let es=null,lastEv=0,openT=0,rq=0;
+const soon=()=>{if(!rq)rq=setTimeout(()=>{rq=0;render()},80)};
+function connect(){try{es&&es.close()}catch(e){}
+es=new EventSource(NT+TS+","+TP+"/sse?since=12h");
+es.addEventListener("open",()=>{lastEv=Date.now();clearTimeout(openT);openT=setTimeout(()=>{definitive=true;live=true;slow=false;render()},1500)});
+es.addEventListener("keepalive",()=>{lastEv=Date.now()});
+es.onmessage=e=>{lastEv=Date.now();try{const m=JSON.parse(e.data),x=JSON.parse(m.message);if(m.topic===TS)gotS(x);else if(m.topic===TP)gotP(x);soon()}catch(err){}};
+es.onerror=()=>{}}
+setInterval(()=>{if(es&&(es.readyState===2||Date.now()-lastEv>100000))connect()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&es&&(es.readyState===2||Date.now()-lastEv>70000))connect()});
+function start(){loadLocal();if(!L.pid){L.pid="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);saveLocal()}
+isAdmin=location.hash==="#mod-"+KEY;render(true);
+setTimeout(()=>{if(!definitive){slow=true;render()}},10000);
+try{connect()}catch(e){slow=true;render()}}
+start();
+</script>
+</body>
+</html>
