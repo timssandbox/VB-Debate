@@ -88,6 +88,7 @@ td.c1{color:var(--con);font-weight:700}td.c2{color:var(--con)}td.c3{color:var(--
 ol.plain,ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <div id="app">
   <main class="wrap"><section class="glass card"><h1>Die Kunst der Debatte</h1><p class="lead">Vision Breakfast</p><p class="mute">Verbindung wird aufgebaut …</p></section></main>
 </div>
@@ -217,17 +218,16 @@ function fmt(s){const neg=s<0;s=Math.abs(Math.round(s));return(neg?"+":"")+Math.
 function resolveMe(){if(L.pid&&people.has(L.pid)){L.myId=L.pid;return}if(L.myId&&people.has(L.myId))return;L.myId=null;if(L.name){for(const[pid,p]of people)if(norm(p.name)===norm(L.name)){L.myId=pid;break}}}
 
 /* ---------- Senden ---------- */
-const ROOM="40189c87bc2b72bd18",KEY="2b4b4effc4",NT="https://ntfy.sh/",TS="vb"+ROOM+"s",TP="vb"+ROOM+"p";
+const ROOM="40189c87bc2b72bd18",KEY="2b4b4effc4",BROKER="wss://broker.hivemq.com:8884/mqtt",BASE="vb/"+ROOM,TS=BASE+"/s",TP=BASE+"/p/";let client=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
-let pq=Promise.resolve();
-function post(topic,obj){const body=JSON.stringify(obj);const go=()=>fetch(NT+topic,{method:"POST",body}).then(r=>{if(!r.ok)throw new Error(r.status)});const p=pq.then(go).catch(()=>new Promise(r=>setTimeout(r,2500)).then(go));pq=p.catch(()=>{});return p}
+function post(topic,obj){return new Promise((res,rej)=>{if(!client)return rej(new Error("offline"));const t=setTimeout(()=>rej(new Error("timeout")),9000);try{client.publish(topic,JSON.stringify(obj),{retain:true,qos:1},err=>{clearTimeout(t);err?rej(err):res()})}catch(e){clearTimeout(t);rej(e)}})}
 function push(){S.ts=Date.now();post(TS,S).then(()=>{if(saveErr){saveErr="";render()}},()=>{saveErr="Senden fehlgeschlagen. Bitte Verbindung prüfen und den Schritt noch einmal auslösen.";render()})}
 function act(fn){if(!definitive)return;fn();push();render()}
 function setStep(i){act(()=>{S.step=Math.max(0,Math.min(STEPS.length-1,i));S.timer=T0()})}
 let rawP=[];
 function rebuild(){const m=new Map(),g=new Map();rawP.forEach(x=>{if((x.ep||0)!==(S.ep||0))return;if((x.at||0)<(g.get(x.id)||0))return;g.set(x.id,x.at||0);if(x.del)m.delete(x.id);else m.set(x.id,{name:String(x.name||"").slice(0,40),votes:Array.isArray(x.votes)?x.votes.slice(0,7).map(v=>+v||0):[],at:x.at})});people=m;resolveMe()}
 function gotP(x){if(!x||typeof x.id!=="string")return;rawP.push(x);if(rawP.length>600)rawP.splice(0,200);rebuild()}
-function sendP(x){x.at=Date.now();x.ep=S.ep||0;gotP(x);return post(TP,x)}
+function sendP(x){x.at=Date.now();x.ep=S.ep||0;gotP(x);return post(TP+x.id,x)}
 function gotS(x){if(!x||typeof x.step!=="number"||(x.ts||0)<=(S.ts||0))return;S=Object.assign(clone(D),x);if(!S.roles||typeof S.roles!=="object")S.roles={};if(!S.timer)S.timer=T0();if((L.ep||0)!==(S.ep||0)){L.votes=[0,0,0,0,0,0,0];L.joined=false;L.myId=null;L.ep=S.ep||0;sentOk=false;sendFail=false;saveLocal()}rebuild()}
 function saveMine(){saveLocal();if(!L.joined||!L.name)return;sending=true;sendP({id:L.pid,name:L.name.slice(0,40),votes:L.votes.slice(0,7)}).then(()=>{sending=false;sentOk=true;sendFail=false},()=>{sending=false;sendFail=true}).then(()=>{const vs=document.getElementById("vstat");if(vs)vs.innerHTML=voteStatus();else render()})}
 function adminSavePerson(){const n=document.getElementById("pn"),c=document.getElementById("pc");const name=(n?.value||"").trim(),code=(c?.value||"").replace(/\D/g,"");formErr="";if(!name){formErr="Bitte einen Namen eintragen.";return render(true)}if(code&&!/^[1-5]{7}$/.test(code)){formErr="Der Code hat 7 Ziffern von 1 bis 5.";return render(true)}
@@ -346,20 +346,19 @@ if(a==="sp")return act(()=>{S.sp=+b.dataset.i;S.timer=T0()});
 });
 
 /* ---------- Verbinden ---------- */
-let es=null,lastEv=0,openT=0,rq=0;
+let openT=0,rq=0;
 const soon=()=>{if(!rq)rq=setTimeout(()=>{rq=0;render()},80)};
-function connect(){try{es&&es.close()}catch(e){}
-es=new EventSource(NT+TS+","+TP+"/sse?since=12h");
-es.addEventListener("open",()=>{lastEv=Date.now();clearTimeout(openT);openT=setTimeout(()=>{definitive=true;live=true;slow=false;render()},1500)});
-es.addEventListener("keepalive",()=>{lastEv=Date.now()});
-es.onmessage=e=>{lastEv=Date.now();try{const m=JSON.parse(e.data),x=JSON.parse(m.message);if(m.topic===TS)gotS(x);else if(m.topic===TP)gotP(x);soon()}catch(err){}};
-es.onerror=()=>{}}
-setInterval(()=>{if(es&&(es.readyState===2||Date.now()-lastEv>100000))connect()},20000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&es&&(es.readyState===2||Date.now()-lastEv>70000))connect()});
+function connect(){if(!window.mqtt){slow=true;return render()}
+client=mqtt.connect(BROKER,{clientId:"vb"+Math.random().toString(36).slice(2,12),clean:true,keepalive:30,reconnectPeriod:2000,connectTimeout:8000});
+client.on("connect",()=>{client.subscribe(BASE+"/#",{qos:1},()=>{clearTimeout(openT);openT=setTimeout(()=>{definitive=true;live=true;slow=false;if(saveErr)saveErr="";render()},1200)})});
+client.on("message",(t,m)=>{try{const x=JSON.parse(m.toString());if(t===TS)gotS(x);else if(t.indexOf(TP)===0)gotP(x);soon()}catch(e){}});
+client.on("error",()=>{})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&client&&!client.connected){try{client.reconnect()}catch(e){}}});
 function start(){loadLocal();if(!L.pid){L.pid="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);saveLocal()}
 isAdmin=location.hash==="#mod-"+KEY;render(true);
 setTimeout(()=>{if(!definitive){slow=true;render()}},10000);
 try{connect()}catch(e){slow=true;render()}}
+window.addEventListener("hashchange",()=>{isAdmin=location.hash==="#mod-"+KEY;render(true)});
 start();
 </script>
 </body>
